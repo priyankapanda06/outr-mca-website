@@ -1,0 +1,119 @@
+
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+
+    <title>Login | MCA Department</title>
+
+    <link rel="stylesheet" href="style.css">
+</head>
+
+<body>
+
+<header>
+    <h2>OUTR - MCA Department</h2>
+    <p>Student and Staff Portal</p>
+</header>
+
+<section class="login-page">
+
+    <h2>Welcome to Login Portal</h2>
+
+    <div class="login-container">
+
+        <!-- Student Login -->
+        <div class="login-box">
+
+            <h3>Student Login</h3>
+
+            <form onsubmit="loginUser(event, 'student')">
+
+                <input type="text"
+                    id="studentId"
+                    placeholder="Enter Student ID"
+                    required>
+
+                <input type="password"
+                    id="studentPassword"
+                    placeholder="Enter Password"
+                    required>
+
+                <button type="submit">Login as Student</button>
+
+            </form>
+
+            <p>New Student?</p>
+
+            <button type="button"
+                onclick="showRegister()">
+                Register Here
+            </button>
+
+        </div>
+
+        <!-- Student Registration -->
+        <div class="login-box" id="registerBox" hidden>
+
+            <h3>Student Registration</h3>
+
+            <form onsubmit="registerUser(event)">
+
+                <input type="text"
+                    id="regName"
+                    placeholder="Enter Full Name"
+                    required>
+
+                <input type="text"
+                    id="regId"
+                    placeholder="Create Student ID"
+                    required>
+
+                <input type="password"
+                    id="regPassword"
+                    placeholder="Create Password (8 characters minimum)"
+                    minlength="8"
+                    required>
+
+                <button type="submit">Register</button>
+
+            </form>
+
+        </div>
+
+        <!-- Staff Login -->
+        <div class="login-box">
+
+            <h3>Staff Login</h3>
+
+            <form onsubmit="loginUser(event, 'staff')">
+
+                <input type="text"
+                    id="staffId"
+                    placeholder="Enter Staff ID"
+                    required>
+
+                <input type="password"
+                    id="staffPassword"
+                    placeholder="Enter Password"
+                    required>
+
+                <button type="submit">Login as Staff</button>
+
+            </form>
+
+        </div>
+
+    </div>
+
+    <p id="loginMessage"></p>
+
+    <a href="/" class="back-btn">Back to Home</a>
+
+</section>
+
+<script src="script.js"></script>
+
+</body>
+</html>

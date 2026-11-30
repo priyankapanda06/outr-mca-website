@@ -1,0 +1,431 @@
+/* GENERAL */
+* {
+    margin: 0;
+    padding: 0;
+    box-sizing: border-box;
+    scroll-behavior: smooth;
+}
+
+body {
+    font-family: Arial, sans-serif;
+    background-color: #f4f7fb;
+    color: #333;
+}
+
+/* HEADER */
+header {
+    background-color: #102c54;
+    color: white;
+    padding: 20px 5%;
+}
+
+.logo {
+    display: flex;
+    align-items: center;
+    gap: 50px;
+}
+
+.logo-circle img {
+    height: 75px;
+    width: 75px;
+    object-fit: contain;
+}
+
+/* NAVIGATION */
+nav {
+    margin-top: 20px;
+    display: flex;
+    gap: 25px;
+    flex-wrap: wrap;
+    align-items: center;
+}
+
+nav a {
+    color: white;
+    text-decoration: none;
+    font-weight: bold;
+}
+
+nav a:hover {
+    color: #e6b84b;
+}
+
+.login-nav {
+    background-color: #e6b84b;
+    color: #102c54 !important;
+    padding: 10px 20px;
+    border-radius: 5px;
+}
+
+/* SCROLLING NOTICE BAR */
+.notice-ticker {
+    display: flex;
+    align-items: center;
+    height: 48px;
+    background-color: #f5e8c8;
+    border-bottom: 2px solid #d5a644;
+    overflow: hidden;
+}
+
+.notice-label {
+    display: flex;
+    align-items: center;
+    height: 100%;
+    padding: 0 22px;
+    background-color: #102c54;
+    color: white;
+    font-size: 13px;
+    font-weight: bold;
+    white-space: nowrap;
+    z-index: 2;
+}
+
+.notice-track {
+    flex: 1;
+    overflow: hidden;
+    white-space: nowrap;
+}
+
+.notice-content {
+    display: inline-flex;
+    align-items: center;
+    animation: noticeScroll 25s linear infinite;
+}
+
+.notice-content span {
+    padding: 0 45px;
+    color: #102c54;
+    font-size: 14px;
+    font-weight: 600;
+}
+
+.notice-content:hover {
+    animation-play-state: paused;
+}
+
+@keyframes noticeScroll {
+    to {
+        transform: translateX(-50%);
+    }
+}
+
+/* HOME BACKGROUND SLIDESHOW */
+.hero {
+    position: relative;
+    display: flex;
+    justify-content: center;
+    align-items: center;
+    height: 550px;
+    padding: 30px 20px;
+    overflow: hidden;
+    background-color: #102c54;
+    color: rgb(255, 255, 255);
+    text-align: center;
+}
+
+
+/* Image Container */
+.hero-slides {
+    position: absolute;
+    inset: 0;
+    width: 100%;
+    height: 100%;
+    z-index: 0;
+}
+
+/* Background Images */
+.hero-slides .slide {
+    position: absolute;
+    inset: 0;
+    width: 100%;
+    height: 100%;
+    object-fit: cover;
+    opacity: 0;
+    transition: opacity 1.5s ease-in-out;
+}
+
+/* Active Image */
+.hero-slides .slide.active {
+    opacity: 1;
+}
+
+
+.hero-overlay {
+    background-color: rgba(0, 0, 0, 0.55);
+    z-index: 1;
+}
+
+.hero-content {
+    position: relative;
+    z-index: 2;
+    max-width: 900px;
+    width: 100%;
+}
+
+.hero h1 {
+    font-size: 40px;
+    margin-bottom: 15px;
+}
+
+.hero h2 {
+    margin-bottom: 15px;
+}
+
+.hero p {
+    font-size: 18px;
+    margin-bottom: 30px;
+}
+
+.btn,
+.back-btn {
+    display: inline-block;
+    padding: 12px 25px;
+    background-color: #e6b84b;
+    color: #102c54;
+    text-decoration: none;
+    border-radius: 5px;
+    font-weight: bold;
+}
+
+.btn:hover {
+    background-color: white;
+}
+
+/* COMMON SECTIONS */
+.section {
+    padding: 55px 8%;
+    text-align: center;
+}
+
+.section h2 {
+    color: #102c54;
+    font-size: 30px;
+    margin-bottom: 25px;
+}
+
+/* ABOUT */
+#about p {
+    max-width: 850px;
+    margin: auto;
+    line-height: 1.8;
+    font-size: 17px;
+}
+
+/* NOTICE BOARD */
+.notice-container,
+.faculty-container {
+    display: flex;
+    justify-content: center;
+    flex-wrap: wrap;
+    gap: 20px;
+}
+
+.notice {
+    width: 280px;
+    padding: 25px;
+    background-color: white;
+    border-left: 5px solid #e6b84b;
+    box-shadow: 0 3px 10px #ccc;
+    text-align: left;
+}
+
+.notice h3 {
+    color: #102c54;
+    margin: 12px 0;
+}
+
+.notice p {
+    margin-bottom: 12px;
+    line-height: 1.5;
+}
+
+.notice span {
+    color: red;
+    font-weight: bold;
+}
+
+/* FACULTY TABLE */
+
+.faculty-table-container {
+    overflow-x: auto;
+}
+
+.faculty-table {
+    width: 100%;
+    border-collapse: collapse;
+    background-color: white;
+    box-shadow: 0 3px 10px #ccc;
+}
+
+.faculty-table th {
+    background-color: #102c54;
+    color: white;
+    padding: 16px;
+}
+
+.faculty-table td {
+    padding: 15px;
+    border: 1px solid #ddd;
+}
+
+.faculty-table tr:nth-child(even) {
+    background-color: #e8eef7;
+}
+
+.faculty-table tr:hover {
+    background-color: #f5e8c8;
+}
+
+/* REGISTRATION */
+
+.login-box p {
+    margin-top: 18px;
+    color: #333;
+}
+
+.login-box button {
+    margin-bottom: 10px;
+}
+
+#registerBox[hidden] {
+    display: none;
+}
+
+
+/* CONTACT */
+.contact {
+    background-color: #e8eef7;
+    line-height: 2;
+}
+
+.contact a {
+    color: #102c54;
+}
+
+/* LOGIN PAGE */
+.login-page {
+    min-height: 80vh;
+    padding: 70px 20px;
+    text-align: center;
+}
+
+.login-page h2 {
+    color: #102c54;
+    margin-bottom: 35px;
+}
+
+.login-container {
+    display: flex;
+    justify-content: center;
+    flex-wrap: wrap;
+    gap: 30px;
+}
+
+.login-box {
+    width: 300px;
+    padding: 30px;
+    background-color: white;
+    border-radius: 8px;
+    box-shadow: 0 3px 10px #ccc;
+}
+
+.login-box h3 {
+    color: #102c54;
+    margin-bottom: 20px;
+}
+
+.login-box input {
+    width: 100%;
+    padding: 12px;
+    margin: 10px 0;
+    border: 1px solid #aaa;
+    border-radius: 5px;
+}
+
+.login-box button {
+    width: 100%;
+    padding: 12px;
+    margin-top: 10px;
+    background-color: #102c54;
+    color: white;
+    border: none;
+    border-radius: 5px;
+    cursor: pointer;
+}
+
+.login-box button:hover {
+    background-color: #1d4c85;
+}
+
+#loginMessage {
+    margin-top: 20px;
+    font-weight: bold;
+}
+
+.back-btn {
+    margin-top: 25px;
+    padding: 10px 20px;
+}
+
+/* FOOTER */
+footer {
+    background-color: #102c54;
+    color: white;
+    text-align: center;
+    padding: 25px;
+    line-height: 1.8;
+}
+
+/* MOBILE RESPONSIVE */
+@media (max-width: 600px) {
+    .logo {
+        gap: 15px;
+    }
+
+    .logo h1 {
+        font-size: 16px;
+    }
+
+    .logo h2 {
+        font-size: 14px;
+    }
+
+    .logo-circle img {
+        height: 55px;
+        width: 55px;
+    }
+
+    nav {
+        gap: 15px;
+    }
+
+    .hero {
+        height: 450px;
+    }
+
+    .hero h1 {
+        font-size: 28px;
+    }
+
+    .hero h2 {
+        font-size: 19px;
+    }
+
+    .hero p {
+        font-size: 15px;
+    }
+
+    .section {
+        padding: 40px 5%;
+    }
+
+    .notice-label {
+        padding: 0 10px;
+        font-size: 11px;
+    }
+
+    .notice-content span {
+        padding: 0 25px;
+        font-size: 12px;
+    }
+}
