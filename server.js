@@ -9,7 +9,7 @@ const session = require('express-session');
 const path = require('path');
 
 const app = express();
-const PORT = 3000;
+const PORT = process.env.PORT || 3000;
 
 // Middleware
 app.use(express.json());
@@ -36,7 +36,10 @@ const db = mysql.createPool({
     database: process.env.DB_NAME,
     port: Number(process.env.DB_PORT),
     waitForConnections: true,
-    connectionLimit: 10
+    connectionLimit: 10,
+    ssl: process.env.DB_SSL === 'true'
+        ? { minVersion: 'TLSv1.2' }
+        : undefined
 });
 console.log("Project folder:", __dirname); // Line 47
 console.log("Index file:", path.join(__dirname, 'public', 'index.html')); // Line 48
@@ -192,9 +195,9 @@ async function startServer() {
 
         console.log('MySQL Connected Successfully!');
 
-        app.listen(PORT, () => {
-            console.log(`Server running at http://localhost:${PORT}`);
-        });
+        app.listen(PORT, '0.0.0.0', () => {
+    console.log(`Server running on port ${PORT}`);
+});
 
     } catch (error) {
         console.error('Database connection failed:', error);
